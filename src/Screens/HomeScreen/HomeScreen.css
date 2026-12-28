@@ -1,0 +1,693 @@
+/* Inicio de Slack: espacios de trabajo del usuario */
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+
+.slack-home {
+  --home-purple: #4F1D4B;
+  --home-top-height: 340px;
+  --home-top-slant: 30px;
+  --home-text: #1D1C1D;
+  --home-muted: #616061;
+  --home-link: #1264A3;
+  --home-border: #E8E8E8;
+  --home-card-radius: 10px;
+  --home-card-shadow: 0 13px 44px rgba(0, 0, 0, 0.2);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #FFFFFF;
+  color: var(--home-text);
+  font-family: 'Lato', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.slack-home-top {
+  position: relative;
+  padding-bottom: 62px;
+}
+
+/* Fondo morado con borde inferior ligeramente inclinado */
+.slack-home-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--home-top-height);
+  background: var(--home-purple);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--home-top-slant)));
+  z-index: 0;
+}
+
+.slack-home-nav,
+.slack-home-hero,
+.slack-home-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cabecera */
+.slack-home-nav {
+  padding-top: 20px;
+}
+
+.slack-home-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: calc(100% - 53px);
+  max-width: 913px;
+  height: 29px;
+  margin: 0 auto;
+}
+
+.slack-home-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.slack-home-logo {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.slack-home-wordmark {
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.slack-home-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.slack-home-user {
+  overflow: hidden;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.slack-home-logout {
+  flex: none;
+  height: 29px;
+  padding: 0 7px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 7px;
+  background: transparent;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.slack-home-logout:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #FFFFFF;
+}
+
+.slack-home-logout:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* Hero */
+.slack-home-hero {
+  padding-top: 53px;
+}
+
+.slack-home-hero-inner {
+  width: calc(100% - 53px);
+  max-width: 873px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.slack-home-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.33px;
+}
+
+.slack-home-wave {
+  display: inline-block;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.slack-home-subtitle {
+  margin-top: 5.5px;
+  color: #F7EFF8;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Contenido principal */
+.slack-home-main {
+  width: 100%;
+}
+
+.slack-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 576px) 271px;
+  column-gap: 26px;
+  align-items: start;
+  width: calc(100% - 53px);
+  max-width: 873px;
+  margin: 32px auto 0;
+}
+
+.workspaces-column,
+.invite-column {
+  min-width: 0;
+}
+
+.workspace-section-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 21px;
+  margin-bottom: 11px;
+  padding-left: 2px;
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.invite-column .workspace-section-label {
+  gap: 7px;
+  padding-left: 0;
+}
+
+.workspace-section-icon {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: #FFFFFF;
+}
+
+/* Icono de espacio de trabajo (cuadrados de colores) */
+.workspace-tile {
+  display: inline-flex;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.workspace-tile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.workspace-tile--sm {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+.workspace-tile--rotated {
+  transform: rotate(90deg);
+}
+
+/* Tarjeta de espacios de trabajo */
+.workspaces-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: var(--home-card-radius);
+  background: #FFFFFF;
+  box-shadow: var(--home-card-shadow);
+  overflow: hidden;
+}
+
+.workspaces-tabs {
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--home-border);
+}
+
+.workspaces-tab {
+  position: relative;
+  padding: 12px 0 11px;
+  border: 0;
+  background: transparent;
+  color: var(--home-text);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 18px;
+  cursor: default;
+}
+
+.workspaces-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #611F69;
+}
+
+/* Lista dentro de la tarjeta */
+.workspaces-list-content {
+  flex: 1;
+  padding: 12px 18px 8px;
+}
+
+.ready-to-launch {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--home-muted);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.workspaces-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-list-item {
+  display: block;
+  width: calc(100% + 18px);
+  margin: 0 -9px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.workspace-list-item:hover {
+  background: #F8F8F8;
+}
+
+.workspace-list-item:focus-visible {
+  outline: 2px solid #611F69;
+  outline-offset: -2px;
+}
+
+.workspace-list-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.workspace-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.workspace-name {
+  display: block;
+  overflow: hidden;
+  color: var(--home-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.workspace-members {
+  display: flex;
+  align-items: center;
+  gap: 4.5px;
+  min-width: 0;
+  color: var(--home-muted);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.workspace-member-icon {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.workspace-members-count {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.workspace-list-item-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4.5px;
+  flex: none;
+  margin-left: auto;
+  padding-left: 7px;
+  color: var(--home-link);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.workspace-launch-icon {
+  display: block;
+  flex: none;
+  color: inherit;
+}
+
+/* Pie de la tarjeta */
+.workspaces-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 12px 18px 14px;
+  border-top: 1px solid var(--home-border);
+}
+
+.workspaces-footer-tab.create-new-workspace-cta {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--home-link);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 19px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workspaces-footer-tab.create-new-workspace-cta:hover,
+.workspaces-footer-link:hover {
+  text-decoration: underline;
+}
+
+.workspaces-footer-tab.create-new-workspace-cta:focus-visible,
+.workspaces-footer-link:focus-visible {
+  outline: 2px solid #611F69;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.workspaces-footer-help {
+  margin: 0;
+  color: var(--home-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.workspaces-footer-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--home-link);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Estados */
+.slack-home-status,
+.slack-home-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 95px;
+  padding: 15px 13px;
+  color: var(--home-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.slack-home-status--error {
+  color: var(--color-error);
+}
+
+.slack-home-retry {
+  padding: 7px 15px;
+  border: 1px solid #611F69;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #611F69;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slack-home-retry:hover {
+  background: #F8F0FA;
+}
+
+.slack-home-retry:focus-visible {
+  outline: 2px solid #611F69;
+  outline-offset: 2px;
+}
+
+.slack-home-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #E8DDE9;
+  border-top-color: #611F69;
+  border-radius: 50%;
+  animation: slack-home-spin 700ms linear infinite;
+}
+
+@keyframes slack-home-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Tarjeta de invitación */
+.invite-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 18px 18px 19px;
+  border-radius: var(--home-card-radius);
+  background: #FFFFFF;
+  box-shadow: var(--home-card-shadow);
+}
+
+.invite-card-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.invite-card-title {
+  margin: 0;
+  color: var(--home-text);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.invite-card-description {
+  margin: 8px 0 0;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.invite-card-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 31px;
+  margin-top: 11px;
+  padding: 0 11px;
+  border: 1px solid #9B9B9B;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: var(--home-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.invite-card-button:hover {
+  background: #F8F8F8;
+  border-color: #6E6E6E;
+}
+
+.invite-card-button:focus-visible {
+  outline: 2px solid #611F69;
+  outline-offset: 2px;
+}
+
+.invite-card-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #F5EAFD;
+}
+
+.invite-card-plane {
+  display: block;
+  width: 31px;
+  height: 31px;
+}
+
+/* Pantallas medianas: una sola columna */
+@media (max-width: 946px) {
+  .slack-home-nav-inner,
+  .slack-home-hero-inner,
+  .slack-home-grid {
+    width: calc(100% - 35px);
+  }
+
+  .slack-home-grid {
+    grid-template-columns: minmax(0, 574px);
+    row-gap: 24px;
+    justify-content: center;
+  }
+
+  .invite-column {
+    width: 100%;
+  }
+
+  .invite-column .workspace-section-label {
+    color: var(--home-text);
+  }
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 616px) {
+  .slack-home {
+    --home-top-height: 350px;
+    --home-top-slant: 20px;
+  }
+
+  .slack-home-nav {
+    padding-top: 29px;
+  }
+
+  .slack-home-hero {
+    padding-top: 37px;
+  }
+
+  .slack-home-title {
+    flex-wrap: wrap;
+    gap: 4.5px;
+    font-size: 33px;
+  }
+
+  .slack-home-wave {
+    font-size: 31px;
+  }
+
+  .slack-home-subtitle {
+    margin-top: 4.5px;
+    font-size: 14.5px;
+  }
+
+  .slack-home-grid {
+    margin-top: 24px;
+  }
+
+  .slack-home-user {
+    display: none;
+  }
+
+  .slack-home-account {
+    gap: 0;
+  }
+
+  .workspace-list-content {
+    gap: 11px;
+  }
+
+  .workspace-list-item-button {
+    padding-left: 4.5px;
+  }
+
+  .invite-card-badge {
+    width: 62px;
+    height: 62px;
+  }
+
+  .slack-home-top {
+    padding-bottom: 40px;
+  }
+}
+
+@media (max-width: 396px) {
+  .workspace-list-item-button-text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-list-item,
+  .slack-home-logout,
+  .invite-card-button {
+    transition: none;
+  }
+
+  .slack-home-spinner {
+    animation-duration: 2s;
+  }
+}

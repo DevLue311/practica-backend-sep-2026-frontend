@@ -1,0 +1,287 @@
+/* Crear espacio de trabajo con el estilo de Slack. */
+
+.create-workspace {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #FFFFFF;
+  color: #1D1C1D;
+}
+
+/* Cabecera lila: navbar + hero */
+.create-workspace-top {
+  background: #4A154B;
+}
+
+.create-workspace-nav-inner,
+.create-workspace-hero-inner,
+.create-workspace-main {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.create-workspace-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 68px;
+}
+
+.create-workspace-logo {
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.create-workspace-wordmark {
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.create-workspace-hero-inner {
+  padding-top: 28px;
+  padding-bottom: 92px;
+}
+
+.create-workspace-title {
+  color: #FFFFFF;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+}
+
+.create-workspace-subtitle {
+  margin-top: 12px;
+  color: #E8DDE9;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Tarjeta */
+.create-workspace-main {
+  padding-bottom: 64px;
+}
+
+.create-workspace-card {
+  width: 100%;
+  max-width: 600px;
+  margin: -56px auto 0;
+  border: 1px solid rgba(24, 24, 24, 0.04);
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.create-workspace-tabs {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid #EBEAEB;
+}
+
+.create-workspace-tab {
+  position: relative;
+  padding: 16px 0 14px;
+  color: #1D1C1D;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.create-workspace-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #611F69;
+}
+
+/* Formulario */
+.create-workspace-form {
+  display: grid;
+  gap: 18px;
+  padding: 20px 20px 24px;
+}
+
+.create-workspace-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.create-workspace-label {
+  color: #1D1C1D;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.create-workspace-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #868686;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #1D1C1D;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.create-workspace-input::placeholder {
+  color: #868686;
+  opacity: 1;
+}
+
+.create-workspace-input:focus {
+  outline: none;
+  border-color: #611F69;
+  box-shadow: 0 0 0 1px #611F69;
+}
+
+.create-workspace-input:disabled {
+  background: #F8F8F8;
+  color: #616061;
+  cursor: not-allowed;
+}
+
+.create-workspace-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.create-workspace-alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.create-workspace-alert--error {
+  background: #FDF0F4;
+  color: #E01E5A;
+}
+
+.create-workspace-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.create-workspace-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.create-workspace-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.create-workspace-button--secondary {
+  border: 1px solid #DDDDDD;
+  background: #FFFFFF;
+  color: #1D1C1D;
+}
+
+.create-workspace-button--secondary:hover:not(:disabled) {
+  background: #F8F8F8;
+}
+
+.create-workspace-button--primary {
+  border: 0;
+  background: #611F69;
+  color: #FFFFFF;
+}
+
+.create-workspace-button--primary:hover:not(:disabled) {
+  background: #4A154B;
+}
+
+.create-workspace-button:focus-visible {
+  outline: 2px solid #611F69;
+  outline-offset: 2px;
+}
+
+/* Pie de la tarjeta */
+.create-workspace-footer {
+  padding: 14px 20px;
+  border-top: 1px solid #EBEAEB;
+}
+
+.create-workspace-footer-link {
+  color: #1264A3;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.create-workspace-footer-link:hover {
+  text-decoration: underline;
+}
+
+.create-workspace-footer-link:focus-visible {
+  outline: 2px solid #611F69;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 560px) {
+  .create-workspace-nav-inner,
+  .create-workspace-hero-inner,
+  .create-workspace-main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .create-workspace-hero-inner {
+    padding-top: 20px;
+    padding-bottom: 76px;
+  }
+
+  .create-workspace-card {
+    margin-top: -48px;
+  }
+
+  .create-workspace-actions {
+    flex-direction: column-reverse;
+  }
+
+  .create-workspace-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .create-workspace-input,
+  .create-workspace-button {
+    transition: none;
+  }
+}

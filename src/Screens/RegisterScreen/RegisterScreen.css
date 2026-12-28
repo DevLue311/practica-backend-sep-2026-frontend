@@ -1,0 +1,242 @@
+/* Pantalla de registro con estilos inspirados en Slack */
+
+.register-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(24px, 6vh, 64px) 24px;
+  background: #fff;
+  color: var(--color-text);
+}
+
+.register-card {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Marca */
+.register-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.register-logo {
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.register-wordmark {
+  color: #4A154B;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Encabezado */
+.register-title {
+  color: var(--color-text);
+  font-size: clamp(30px, 5vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+}
+
+.register-subtitle {
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Formulario */
+.register-form {
+  display: grid;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.register-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.register-label {
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.register-hint {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.register-input {
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.25;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.register-input::placeholder {
+  color: #868686;
+  opacity: 1;
+}
+
+.register-input:focus {
+  outline: none;
+  border-color: #611F69;
+  box-shadow: 0 0 0 1px #611F69;
+}
+
+.register-input:disabled {
+  background: #f8f8f8;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Mensajes */
+.register-alert {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.register-alert--error {
+  background: #FDF0F4;
+  color: var(--color-error);
+}
+
+.register-alert--success {
+  background: #EAF6F1;
+  color: var(--color-success);
+}
+
+/* Botón principal */
+.register-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease, opacity 150ms ease, transform 100ms ease;
+}
+
+.register-button:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.register-button:active:not(:disabled) {
+  background: var(--color-primary-active);
+  transform: scale(0.98);
+}
+
+.register-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--color-focus-ring);
+}
+
+.register-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.register-button--secondary {
+  background: #fff;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.register-button--secondary:hover:not(:disabled) {
+  background: #F8F0FA;
+}
+
+.register-button--secondary:active:not(:disabled) {
+  background: #F0E1F5;
+}
+
+/* Pie */
+.register-footer {
+  margin-top: 24px;
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.register-link {
+  border-radius: 2px;
+  color: var(--color-link);
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}
+
+.register-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 480px) {
+  .register-screen {
+    padding: 16px;
+  }
+
+  .register-title {
+    font-size: 28px;
+  }
+
+  .register-input {
+    font-size: 16px;
+  }
+}
+
+/* Accesibilidad: menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .register-input,
+  .register-button {
+    transition: none;
+  }
+}
